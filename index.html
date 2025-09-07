@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>去水印下载工具</title>
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="%235f9cff"/><stop offset="1" stop-color="%236bffb9"/></linearGradient></defs><rect width="128" height="128" rx="24" fill="%23141a22"/><path fill="url(%23g)" d="M96 36a28 28 0 0 1-16-5v39a35 35 0 1 1-23-33v14a19 19 0 1 0 9 16V16a28 28 0 0 0 30 28Z"/></svg>' />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="1"><stop stop-color="#5f9cff"/><stop offset="1" stop-color="#6bffb9"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="#0f1420"/><path fill="url(#g2)" d="M96 36a28 28 0 0 1-16-5v39a35 35 0 1 1-23-33v14a19 19 0 1 0 9 16V16a28 28 0 0 0 30 28Z"/></svg>
+        <div class="title">去水印下载</div>
+      </div>
+      <h1>访问验证</h1>
+      <p class="sub">请输入访问密码以继续</p>
+      <div class="auth-row">
+        <input type="password" id="password-input" placeholder="输入密码" autocomplete="off" />
+        <button id="password-submit" class="primary">进入</button>
+      </div>
+      <p class="hint">提示：仅供个人学习测试使用</p>
+      <div id="auth-error" class="error" role="alert" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand inline">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="g3" x1="0" x2="1"><stop stop-color="#5f9cff"/><stop offset="1" stop-color="#6bffb9"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="transparent"/><path fill="url(#g3)" d="M96 36a28 28 0 0 1-16-5v39a35 35 0 1 1-23-33v14a19 19 0 1 0 9 16V16a28 28 0 0 0 30 28Z"/></svg>
+        <span>去水印下载</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <label for="share-input" class="label">粘贴视频分享文案或链接</label>
+      <textarea id="share-input" rows="3" class="input" placeholder="例如：复制此链接，打开Dou音搜索，直接观看视频！ https://www.douyin.com/jingxuan?modal_id=7521029278830513462"></textarea>
+      <div class="row actions">
+        <button id="extract-btn" class="secondary">提取链接</button>
+        <button id="parse-btn" class="primary">开始解析</button>
+        <button id="clear-btn" class="ghost">清空</button>
+      </div>
+      <div id="extracted-link" class="muted"></div>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h2 class="result-title" id="res-title"></h2>
+      <div class="grid">
+        <div class="fields">
+          <div class="field">
+            <span class="field-name">视频地址：</span>
+            <a id="res-video-url" class="link" target="_blank" rel="noopener">打开</a>
+            <button class="mini" data-copy="video">复制</button>
+            <button class="mini" data-download="video">下载视频</button>
+          </div>
+          <div class="field">
+            <span class="field-name">封面地址：</span>
+            <a id="res-cover-url" class="link" target="_blank" rel="noopener">打开</a>
+            <button class="mini" data-copy="cover">复制</button>
+            <button class="mini" data-download="cover">下载封面</button>
+          </div>
+        </div>
+        <div class="preview">
+          <img id="res-cover" alt="封面预览" />
+        </div>
+      </div>
+      <div id="note" class="note"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <small>仅供学习研究，请勿用于商业用途。来源链接与资源均归原平台及作者所有。</small>
+  </footer>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
